@@ -1,0 +1,31 @@
+services:
+  - type: web
+    name: subwatch-forecast
+    runtime: docker
+    plan: free
+    rootDir: forecasting-service
+    healthCheckPath: /api/forecast/health
+
+  - type: web
+    name: subwatch-api
+    runtime: node
+    plan: free
+    rootDir: backend
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: JWT_EXPIRES_IN
+        value: 7d
+      - key: FORECAST_TIMEOUT_MS
+        value: "60000"
+      - key: MONGO_URI
+        sync: false
+      - key: JWT_SECRET
+        sync: false
+      - key: CLIENT_URL
+        sync: false
+      - key: FORECAST_SERVICE_URL
+        sync: false
